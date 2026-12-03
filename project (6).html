@@ -1,0 +1,639 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B0814">
+  <meta name="description" content="پورتفولیوی شخصی در زمینه فناوری، برنامه‌نویسی و هوش مصنوعی">
+  <title>پورتفولیو | محسن</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0B0814;
+      --surface: #151020;
+      --surface2: #1c152b;
+      --purple: #8B5CF6;
+      --blue: #2563EB;
+      --cyan: #55D9FF;
+      --text: #F5F3FA;
+      --muted: #A49AAF;
+      --border: rgba(255,255,255,.09);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.9;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    /* Background */
+    .background-glow {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .glow {
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      filter: blur(130px);
+      opacity: .18;
+    }
+
+    .glow.one {
+      background: var(--purple);
+      top: -180px;
+      right: -150px;
+    }
+
+    .glow.two {
+      background: var(--blue);
+      bottom: -180px;
+      left: -150px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11,8,20,.78);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 900;
+      color: var(--purple);
+      letter-spacing: -1px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 14px;
+      transition: .25s;
+    }
+
+    .nav-links a:hover {
+      color: var(--cyan);
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 580px;
+      display: flex;
+      align-items: center;
+      padding: 90px 0;
+    }
+
+    .hero-content {
+      max-width: 760px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 15px;
+      border: 1px solid rgba(139,92,246,.35);
+      background: rgba(139,92,246,.09);
+      border-radius: 50px;
+      color: #c4a9ff;
+      font-size: 13px;
+      margin-bottom: 24px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: #55e6a5;
+      border-radius: 50%;
+      box-shadow: 0 0 12px #55e6a5;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 7vw, 70px);
+      line-height: 1.35;
+      font-weight: 900;
+      margin-bottom: 20px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(100deg, var(--purple), var(--cyan));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 2.2;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 30px;
+    }
+
+    .tag {
+      padding: 7px 15px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: #c5bbd7;
+      font-size: 13px;
+    }
+
+    /* Section */
+    section {
+      padding: 85px 0;
+    }
+
+    .section-heading {
+      margin-bottom: 38px;
+    }
+
+    .section-heading span {
+      color: var(--purple);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .section-heading h2 {
+      font-size: 32px;
+      font-weight: 800;
+      margin-top: 8px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      margin-top: 8px;
+      font-size: 14px;
+    }
+
+    /* Project */
+    .project-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 35px;
+      align-items: center;
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(28,21,43,.95), rgba(17,13,27,.95));
+      transition: .3s;
+    }
+
+    .project-card:hover {
+      border-color: rgba(139,92,246,.5);
+      transform: translateY(-4px);
+    }
+
+    .project-visual {
+      min-height: 270px;
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(85,217,255,.18), transparent 35%),
+        radial-gradient(circle at 80% 80%, rgba(139,92,246,.3), transparent 45%),
+        #100c1c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .ocr-window {
+      width: 75%;
+      background: #1d1730;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.3);
+      transform: rotate(-3deg);
+    }
+
+    .window-top {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .window-top i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--purple);
+    }
+
+    .fake-image {
+      height: 75px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #3d2c65, #182d4a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      margin-bottom: 15px;
+    }
+
+    .fake-line {
+      height: 7px;
+      border-radius: 10px;
+      background: rgba(255,255,255,.13);
+      margin: 9px 0;
+    }
+
+    .fake-line.short {
+      width: 60%;
+      background: linear-gradient(90deg, var(--purple), var(--cyan));
+    }
+
+    .project-info h3 {
+      font-size: 26px;
+      margin-bottom: 12px;
+    }
+
+    .project-info p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 2.2;
+    }
+
+    .project-category {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 7px;
+      background: rgba(139,92,246,.12);
+      color: #c7adff;
+      font-size: 12px;
+      margin-bottom: 15px;
+    }
+
+    /* Interests */
+    .interest-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .interest-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      padding: 25px;
+      transition: .3s;
+    }
+
+    .interest-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(85,217,255,.4);
+    }
+
+    .interest-icon {
+      font-size: 27px;
+      margin-bottom: 12px;
+    }
+
+    .interest-card h3 {
+      font-size: 17px;
+      margin-bottom: 7px;
+    }
+
+    .interest-card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* About */
+    .about {
+      padding-top: 50px;
+      padding-bottom: 65px;
+    }
+
+    .about-box {
+      border-top: 1px solid var(--border);
+      padding-top: 30px;
+    }
+
+    .about-box h2 {
+      font-size: 19px;
+      margin-bottom: 8px;
+    }
+
+    .about-box p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 22px 0;
+      text-align: center;
+      color: #777083;
+      font-size: 12px;
+    }
+
+    /* Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 750px) {
+      .nav-links {
+        gap: 15px;
+      }
+
+      .nav-links a {
+        font-size: 12px;
+      }
+
+      .hero {
+        min-height: 480px;
+        padding: 70px 0;
+      }
+
+      .project-card {
+        grid-template-columns: 1fr;
+        padding: 18px;
+      }
+
+      .project-visual {
+        min-height: 220px;
+      }
+
+      .interest-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      section {
+        padding: 65px 0;
+      }
+    }
+
+    @media (max-width: 460px) {
+      nav {
+        height: 65px;
+      }
+
+      .logo {
+        font-size: 21px;
+      }
+
+      .nav-links {
+        gap: 11px;
+      }
+
+      .nav-links a {
+        font-size: 11px;
+      }
+
+      .hero p {
+        font-size: 14px;
+      }
+
+      .section-heading h2 {
+        font-size: 26px;
+      }
+
+      .interest-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="background-glow">
+    <div class="glow one"></div>
+    <div class="glow two"></div>
+  </div>
+
+  <header>
+    <nav class="container">
+      <a href="#home" class="logo">MOHSEN.</a>
+
+      <ul class="nav-links">
+        <li><a href="#home">خانه</a></li>
+        <li><a href="#projects">پروژه‌ها</a></li>
+        <li><a href="#interests">علاقه‌مندی‌ها</a></li>
+        <li><a href="#about">درباره من</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="hero container" id="home">
+      <div class="hero-content reveal">
+        <div class="eyebrow">
+          <span class="status-dot"></span>
+          پورتفولیوی شخصی
+        </div>
+
+        <h1>
+          دنیای من در
+          <span class="gradient-text">فناوری و خلاقیت</span>
+        </h1>
+
+        <p>
+          اینجا مجموعه‌ای از پروژه‌ها، ایده‌ها و فعالیت‌های من در زمینه
+          فناوری، برنامه‌نویسی و هوش مصنوعی قرار دارد.
+          به ساخت ابزارهای کاربردی و تجربه فناوری‌های جدید علاقه دارم.
+        </p>
+
+        <div class="hero-tags">
+          <span class="tag">هوش مصنوعی</span>
+          <span class="tag">برنامه‌نویسی</span>
+          <span class="tag">فناوری</span>
+          <span class="tag">طراحی دیجیتال</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="projects">
+      <div class="section-heading reveal">
+        <span>MY WORK</span>
+        <h2>پروژه‌ها</h2>
+        <p>نگاهی به یکی از پروژه‌های من</p>
+      </div>
+
+      <article class="project-card reveal">
+        <div class="project-visual">
+          <div class="ocr-window">
+            <div class="window-top">
+              <i></i>
+              <i></i>
+              <i></i>
+            </div>
+            <div class="fake-image">🖼️</div>
+            <div class="fake-line"></div>
+            <div class="fake-line"></div>
+            <div class="fake-line short"></div>
+          </div>
+        </div>
+
+        <div class="project-info">
+          <span class="project-category">ابزار کاربردی</span>
+          <h3>Image to Text</h3>
+          <p>
+            Image to Text یک برنامه برای تبدیل تصویر به متن است.
+            این ابزار نوشته‌های موجود در تصاویر را شناسایی می‌کند
+            و آن‌ها را به متن دیجیتال تبدیل می‌کند تا خواندن و استفاده
+            از محتوای تصاویر آسان‌تر شود.
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <section class="container" id="interests">
+      <div class="section-heading reveal">
+        <span>INTERESTS</span>
+        <h2>علاقه‌مندی‌ها</h2>
+        <p>موضوعاتی که به آن‌ها علاقه دارم و دنبال می‌کنم</p>
+      </div>
+
+      <div class="interest-grid">
+
+        <div class="interest-card reveal">
+          <div class="interest-icon">🤖</div>
+          <h3>هوش مصنوعی</h3>
+          <p>شناخت مدل‌های هوش مصنوعی و بررسی کاربردهای آن‌ها.</p>
+        </div>
+
+        <div class="interest-card reveal">
+          <div class="interest-icon">💻</div>
+          <h3>برنامه‌نویسی</h3>
+          <p>ساخت ابزارها و تجربه ایده‌های جدید در دنیای نرم‌افزار.</p>
+        </div>
+
+        <div class="interest-card reveal">
+          <div class="interest-icon">🎨</div>
+          <h3>طراحی دیجیتال</h3>
+          <p>علاقه به طراحی رابط کاربری و تجربه‌های بصری مدرن.</p>
+        </div>
+
+        <div class="interest-card reveal">
+          <div class="interest-icon">🚀</div>
+          <h3>فناوری‌های جدید</h3>
+          <p>دنبال‌کردن ابزارها و فناوری‌های تازه.</p>
+        </div>
+
+        <div class="interest-card reveal">
+          <div class="interest-icon">🎮</div>
+          <h3>بازی و سرگرمی</h3>
+          <p>علاقه به بازی‌های رایانه‌ای و دنیای دیجیتال.</p>
+        </div>
+
+        <div class="interest-card reveal">
+          <div class="interest-icon">⚡</div>
+          <h3>ایده‌پردازی</h3>
+          <p>فکرکردن به ایده‌های تازه برای ابزارها و پروژه‌ها.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="about container" id="about">
+      <div class="about-box reveal">
+        <h2>درباره من</h2>
+        <p>
+          محسن، علاقه‌مند به فناوری، برنامه‌نویسی و هوش مصنوعی؛
+          سازنده ابزارها و پروژه‌های دیجیتال.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 — تمامی حقوق محفوظ است.
+    </div>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12
+    });
+
+    document.querySelectorAll('.reveal').forEach(element => {
+      observer.observe(element);
+    });
+  </script>
+
+</body>
+</html>
